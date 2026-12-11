@@ -4,7 +4,8 @@
   "description": "Halljar - Estate Commerce Mobile Platform",
   "main": "api/index.js",
   "scripts": {
-    "start": "node server/server.js"
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
