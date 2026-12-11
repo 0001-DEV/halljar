@@ -2945,6 +2945,87 @@
     .auth-signin-link {
       color: #2563EB !important;
     }
+
+    /* Streamlined Airy Sign-Up Layout (Zero Clutter, Full Content) */
+    #signupView .signup-premium-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px 18px 22px !important;
+      border-radius: 30px !important;
+    }
+    #signupView .signup-header {
+      margin-bottom: 16px !important;
+    }
+    #signupView .signup-heading {
+      font-size: 24px !important;
+      letter-spacing: -0.6px;
+      margin-bottom: 4px !important;
+    }
+    #signupView .signup-subheading {
+      font-size: 12.5px !important;
+      letter-spacing: 0.4px;
+      color: #64748B !important;
+    }
+    #signupView .account-type-tabs {
+      margin-bottom: 16px !important;
+      padding: 4px !important;
+      gap: 6px !important;
+      border-radius: 18px !important;
+    }
+    #signupView .type-tab {
+      padding: 9px 10px !important;
+      text-align: center !important;
+      align-items: center !important;
+      gap: 2px !important;
+    }
+    #signupView .type-tab .tab-title {
+      font-size: 13px !important;
+      font-weight: 800 !important;
+    }
+    #signupView .type-tab .tab-desc {
+      font-size: 10.5px !important;
+      opacity: 0.85;
+    }
+    .lg-signup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .lg-pill-field select,
+    .lg-pill-field input[type="time"] {
+      width: 100% !important;
+      border: none !important;
+      background: transparent !important;
+      padding: 13px 16px 13px 44px !important;
+      font-size: 14.5px !important;
+      font-weight: 600 !important;
+      color: #0F172A !important;
+      outline: none !important;
+      box-shadow: none !important;
+      appearance: auto;
+    }
+    .lg-biz-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 12px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(224, 242, 254, 0.52), rgba(255, 255, 255, 0.45));
+      border: 1.5px solid rgba(125, 211, 252, 0.65);
+    }
+    .lg-mini-time-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      margin: 0 0 4px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .lg-time-pill input[type="time"] {
+      padding: 10px 12px !important;
+      font-size: 14px !important;
+    }
   </style>
 </head>
 <body>
@@ -3153,226 +3234,176 @@
       </div>
     </div>
 
-    <!-- VIEW 2: AUTH GATE - SIGNUP (NORMAL BUYER OR VENDOR ACCOUNT) -->
+    <!-- VIEW 2: AUTH GATE - SIGNUP (STREAMLINED LIQUID GLASS) -->
     <div id="signupView" class="view-section active">
-      <div class="signup-premium-card">
-        <!-- Back Navigation Button -->
-        <div style="display: flex; align-items: center; justify-content: flex-start; margin-bottom: 18px;">
-          <button type="button" id="btnSignupBack" onclick="handleSignupBack()" class="nav-btn" style="padding: 7px 14px; font-size: 12px; font-weight: 700; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; background: #F8FAFC; color: #475569; border: 1.5px solid #E2E8F0; transition: all 0.2s ease;">
-            🔑 Already have an account? <strong>Sign In</strong>
-          </button>
-        </div>
+      <div class="signup-premium-card lg-login-shell">
+        <div class="lg-orb lg-orb-tl"></div>
+        <div class="lg-orb lg-orb-mr"></div>
 
-        <!-- Top Branded Header -->
-        <div class="signup-header">
-          <div class="signup-badge">
-            <span class="badge-dot"></span>
-            <span>Join Halljar Community</span>
-          </div>
-          <h2 class="signup-heading">Create your Account</h2>
-          <p class="signup-subheading">Choose whether you are shopping as a resident or selling as a vendor store.</p>
-        </div>
-
-        <!-- Step 1: Registration Form -->
-        <div id="signupStepForm">
-          <!-- Step Progress Indicator -->
-          <div class="signup-stepper">
-            <div class="step-chip active">
-              <span class="step-num">1</span>
-              <span>Account Setup</span>
-            </div>
-            <div class="step-line"></div>
-            <div class="step-chip">
-              <span class="step-num">2</span>
-              <span>Phone Verify</span>
-            </div>
+        <div class="lg-login-content">
+          <!-- Back Navigation Button (Only visible when logged-in user upgrades to Vendor) -->
+          <div id="signupBackWrap" style="display: none; align-items: center; justify-content: flex-start; margin-bottom: 12px;">
+            <button type="button" id="btnSignupBack" onclick="handleSignupBack()" class="nav-btn" style="padding: 6px 12px; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer;">
+              ← Back to Marketplace
+            </button>
           </div>
 
-          <!-- Account Type Switcher: Normal Buyer vs Vendor Seller -->
-          <div class="signup-account-selector">
-            <div class="selector-label" style="font-size: 11px; font-weight: 800; color: #0F766E; letter-spacing: 0.8px; margin-bottom: 8px;">CHOOSE YOUR ACCOUNT TYPE</div>
-            <div class="account-type-tabs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
-              <div class="type-tab active" id="tabIndividual" onclick="setAccountType('INDIVIDUAL')">
-                <div class="tab-icon">🛒</div>
-                <div class="tab-title">Normal Account (Buyer)</div>
-                <div class="tab-desc">Browse stores, order food & shop in estates</div>
-              </div>
-              <div class="type-tab" id="tabBusiness" onclick="setAccountType('BUSINESS')">
-                <div class="tab-icon">🏪</div>
-                <div class="tab-title">Vendor Account (Seller)</div>
-                <div class="tab-desc">Sell products, store & receive customer orders</div>
-              </div>
-            </div>
+          <!-- Clean Branded Header -->
+          <div class="signup-header">
+            <h2 class="signup-heading">Create Account</h2>
+            <p class="signup-subheading">Choose Buyer or Vendor to get started</p>
           </div>
 
-          <form onsubmit="handleSignup(event)">
-            <!-- Account Holder Personal Details -->
-            <div class="form-section-box">
-              <div class="section-box-header">
-                <span>📋 Personal & Contact Info</span>
-              </div>
-
-              <div class="form-group">
-                <label id="lblFullName" for="signFullName">Your Full Name</label>
-                <div class="input-with-icon">
-                  <span class="field-icon">👤</span>
-                  <input type="text" id="signFullName" placeholder="e.g. Samuel Adekunle" required>
+          <!-- Step 1: Registration Form -->
+          <div id="signupStepForm" style="text-align: left;">
+            <!-- Compact Account Type Switcher: Buyer vs Vendor -->
+            <div class="signup-account-selector">
+              <div class="account-type-tabs" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <div class="type-tab active" id="tabIndividual" onclick="setAccountType('INDIVIDUAL')">
+                  <div class="tab-title">🛒 Buyer</div>
+                  <div class="tab-desc">Shop in estates</div>
+                </div>
+                <div class="type-tab" id="tabBusiness" onclick="setAccountType('BUSINESS')">
+                  <div class="tab-title">🏪 Vendor</div>
+                  <div class="tab-desc">Sell &amp; open store</div>
                 </div>
               </div>
+            </div>
 
-              <div class="form-group">
-                <label for="signPhone">Phone Number (WhatsApp Active)</label>
-                <div class="input-with-icon">
-                  <span class="field-icon">📞</span>
-                  <input type="tel" id="signPhone" placeholder="0801 234 5678 or +234..." required>
-                </div>
-                <span class="field-hint">Used for order alerts & instant phone verification code.</span>
+            <form onsubmit="handleSignup(event)" class="lg-signup-stack">
+              <label id="lblFullName" for="signFullName" style="display: none;">Your Full Name</label>
+              <div class="lg-pill-field">
+                <span class="lg-pill-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input type="text" id="signFullName" placeholder="Full Name" required>
               </div>
 
-              <div class="form-group" style="margin-bottom: 0;">
-                <label for="signEstateSelect" style="display: flex; align-items: center; gap: 6px; font-weight: 700; color: #1E293B;">
-                  <span style="font-size: 16px;">📍</span> Primary Estate / Location
-                </label>
-                <div>
-                  <select id="signEstateSelect" style="width: 100%; padding: 11px 14px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 14px; font-weight: 600; color: #000000 !important; -webkit-text-fill-color: #000000 !important; background: #FFFFFF; outline: none;">
-                    <option value="est_citiview" style="color: #000000;">Citi-View Estate</option>
-                    <option value="est_warewa" style="color: #000000;">Warewa</option>
-                    <option value="est_arepo" style="color: #000000;">Arepo</option>
-                    <option value="est_opic" style="color: #000000;">Opic</option>
-                    <option value="est_ibafo" style="color: #000000;">Ibafo</option>
+              <div class="lg-pill-field">
+                <span class="lg-pill-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <input type="tel" id="signPhone" placeholder="Phone Number (WhatsApp)" required>
+              </div>
+
+              <div class="lg-pill-field">
+                <span class="lg-pill-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <select id="signEstateSelect" aria-label="Primary Estate">
+                  <option value="est_citiview">Citi-View Estate</option>
+                  <option value="est_warewa">Warewa</option>
+                  <option value="est_arepo">Arepo</option>
+                  <option value="est_opic">Opic</option>
+                  <option value="est_ibafo">Ibafo</option>
+                </select>
+              </div>
+
+              <!-- Vendor Only Fields (Shown cleanly when Vendor is selected) -->
+              <div id="businessFieldsGroup" class="lg-biz-drawer" style="display: none;">
+                <div class="lg-pill-field">
+                  <span class="lg-pill-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  </span>
+                  <input type="text" id="signBizName" class="force-caps-input" oninput="this.value = this.value.toUpperCase()" placeholder="Business / Store Name">
+                </div>
+
+                <div class="lg-pill-field">
+                  <span class="lg-pill-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                  </span>
+                  <select id="signBizCategory" aria-label="Business Category">
+                    <option value="Food & Bakery">Food, Pastries &amp; Bakery</option>
+                    <option value="Electronics">Electronics &amp; Gadget Repairs</option>
+                    <option value="Fashion & Beauty">Fashion, Perfumes &amp; Beauty</option>
+                    <option value="Home & Laundry Services">Laundry &amp; Home Services</option>
+                    <option value="Supermarket">Supermarket &amp; Provisions</option>
                   </select>
                 </div>
-              </div>
-            </div>
 
-            <!-- Business Only Fields (Shown when Business is selected) -->
-            <div id="businessFieldsGroup" class="business-fields-card" style="display: none;">
-              <div class="biz-card-badge">
-                <span>🏬 Store & Vendor Details</span>
-                <span class="biz-pill">Merchant Account</span>
-              </div>
-              <p class="biz-card-sub">Set up your storefront to list products on estate shelves today.</p>
-
-              <div class="form-group">
-                <label for="signBizName">Business / Brand Name</label>
-                <div class="input-with-icon">
-                  <span class="field-icon">🏷️</span>
-                  <input type="text" id="signBizName" class="force-caps-input" oninput="this.value = this.value.toUpperCase()" placeholder="e.g. AMAKA BAKES OR DEJI TECH LAB" style="color: #000000 !important; -webkit-text-fill-color: #000000 !important; font-weight: 700;">
-                </div>
-                <span class="field-hint">Will be displayed in UPPERCASE to buyers in the marketplace.</span>
-              </div>
-
-              <div class="form-group">
-                <label for="signBizCategory" style="font-weight: 700; color: #1E293B;">Business Category</label>
-                <div>
-                  <select id="signBizCategory" style="width: 100%; padding: 11px 14px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 14px; font-weight: 600; color: #000000 !important; -webkit-text-fill-color: #000000 !important; background: #FFFFFF; outline: none;">
-                    <option value="Food & Bakery" style="color: #000000;">Food, Pastries & Bakery</option>
-                    <option value="Electronics" style="color: #000000;">Electronics & Gadget Repairs</option>
-                    <option value="Fashion & Beauty" style="color: #000000;">Fashion, Perfumes & Beauty</option>
-                    <option value="Home & Laundry Services" style="color: #000000;">Laundry & Home Services</option>
-                    <option value="Supermarket" style="color: #000000;">Supermarket & Provisions</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="time-range-group">
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label for="signOpenTime" style="font-weight: 700; color: #1E293B;">Opening Time</label>
+                <div class="time-range-group" style="margin-top: 0;">
                   <div>
-                    <input type="time" id="signOpenTime" value="08:00" style="width: 100%; padding: 11px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 14px; font-weight: 600; color: #000000 !important; -webkit-text-fill-color: #000000 !important; background: #FFFFFF; outline: none;">
+                    <label for="signOpenTime" class="lg-mini-time-label">Opens</label>
+                    <div class="lg-pill-field lg-time-pill">
+                      <input type="time" id="signOpenTime" value="08:00">
+                    </div>
                   </div>
-                </div>
-                <div class="form-group" style="margin-bottom: 0;">
-                  <label for="signCloseTime" style="font-weight: 700; color: #1E293B;">Closing Time</label>
                   <div>
-                    <input type="time" id="signCloseTime" value="21:00" style="width: 100%; padding: 11px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; font-size: 14px; font-weight: 600; color: #000000 !important; -webkit-text-fill-color: #000000 !important; background: #FFFFFF; outline: none;">
+                    <label for="signCloseTime" class="lg-mini-time-label">Closes</label>
+                    <div class="lg-pill-field lg-time-pill">
+                      <input type="time" id="signCloseTime" value="21:00">
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Security Section -->
-            <div class="form-section-box">
-              <div class="section-box-header">
-                <span>🔒 Security</span>
+              <div class="lg-pill-field">
+                <span class="lg-pill-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="signPassword" placeholder="Create Password" minlength="4" oninput="validatePasswordMatch()" required>
+                <button type="button" class="lg-eye-btn" onclick="togglePasswordVisibility('signPassword', this)" title="Show/Hide Password">👁️</button>
               </div>
-              <div class="form-group">
-                <label for="signPassword">Create Password</label>
-                <div class="input-with-icon" style="position: relative;">
-                  <span class="field-icon">🔑</span>
-                  <input type="password" id="signPassword" placeholder="Create a secure password" minlength="4" oninput="validatePasswordMatch()" style="padding-right: 44px;" required>
-                  <button type="button" onclick="togglePasswordVisibility('signPassword', this)" style="position: absolute; right: 10px; background: none; border: none; font-size: 18px; cursor: pointer; padding: 4px; line-height: 1; user-select: none; opacity: 0.75;" title="Show/Hide Password">👁️</button>
+
+              <div>
+                <div class="lg-pill-field">
+                  <span class="lg-pill-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </span>
+                  <input type="password" id="signPasswordConfirm" placeholder="Confirm Password" minlength="4" oninput="validatePasswordMatch()" required>
+                  <button type="button" class="lg-eye-btn" onclick="togglePasswordVisibility('signPasswordConfirm', this)" title="Show/Hide Password">👁️</button>
                 </div>
-              </div>
-              <div class="form-group" style="margin-bottom: 0;">
-                <label for="signPasswordConfirm">Confirm Password</label>
-                <div class="input-with-icon" style="position: relative;">
-                  <span class="field-icon">🔒</span>
-                  <input type="password" id="signPasswordConfirm" placeholder="Re-enter your password" minlength="4" oninput="validatePasswordMatch()" style="padding-right: 44px;" required>
-                  <button type="button" onclick="togglePasswordVisibility('signPasswordConfirm', this)" style="position: absolute; right: 10px; background: none; border: none; font-size: 18px; cursor: pointer; padding: 4px; line-height: 1; user-select: none; opacity: 0.75;" title="Show/Hide Password">👁️</button>
-                </div>
-                <div id="passwordMatchError" style="display: none; font-size: 11px; font-weight: 700; color: #E11D48; margin-top: 4px;">
+                <div id="passwordMatchError" style="display: none; font-size: 11px; font-weight: 700; color: #E11D48; margin: 5px 0 0 8px;">
                   ⚠️ Passwords do not match
                 </div>
               </div>
-            </div>
 
-            <button type="submit" class="signup-submit-btn" id="btnSubmitSignup">
-              <span>📲 Send Verification Code</span>
-            </button>
-          </form>
-
-          <div class="auth-toggle-box" id="signupAuthToggleBox">
-            <span>Already have a Halljar account?</span>
-            <a onclick="showView('login')" class="auth-signin-link">Sign In Here →</a>
-          </div>
-          <div id="signupCancelIndividualWrap" style="display: none; text-align: center; margin-top: 14px;">
-            <a onclick="showView('market')" style="font-size: 13px; font-weight: 700; color: #64748B; cursor: pointer; text-decoration: underline; display: inline-flex; align-items: center; gap: 4px;">
-              ← Cancel & Return to Marketplace
-            </a>
-          </div>
-        </div>
-
-        <!-- Step 2: Phone Verification Code -->
-        <div id="signupStepOtp" style="display: none;">
-          <div class="signup-stepper">
-            <div class="step-chip completed">
-              <span class="step-num">✓</span>
-              <span>Account Setup</span>
-            </div>
-            <div class="step-line active"></div>
-            <div class="step-chip active">
-              <span class="step-num">2</span>
-              <span>Phone Verify</span>
-            </div>
-          </div>
-
-          <div class="otp-verification-card">
-            <div class="otp-shield-icon">🛡️</div>
-            <h3 class="otp-title">Verify Phone Number</h3>
-            <div id="signupOtpNotice" class="otp-notice-box">
-              📲 A 6-digit confirmation code has been generated to verify your phone number is valid.
-            </div>
-
-            <form onsubmit="handleVerifySignupOtp(event)">
-              <div class="form-group" style="text-align: center;">
-                <label for="signupOtpCode" style="font-weight: 700; color: #1E293B;">Enter 6-Digit Code</label>
-                <input type="text" id="signupOtpCode" placeholder="••••••" maxlength="6" class="otp-digit-input" required>
-              </div>
-
-              <button type="submit" class="signup-submit-btn" id="btnVerifySignup">
-                ✅ Verify Code & Activate Account
+              <button type="submit" class="lg-cta-btn" id="btnSubmitSignup" style="margin-top: 6px;">
+                <span id="btnSubmitSignupLabel">Create Buyer Account</span>
+                <span class="lg-btn-arrow">→</span>
               </button>
-
-              <div class="otp-back-wrap">
-                <a onclick="backToSignupForm()" class="otp-back-link">
-                  ← Change phone number or edit details
-                </a>
-              </div>
             </form>
+
+            <div class="auth-toggle-box" id="signupAuthToggleBox" style="margin-top: 16px;">
+              <span>Already have an account?</span>
+              <a onclick="showView('login')" class="auth-signin-link">Sign In →</a>
+            </div>
+            <div id="signupCancelIndividualWrap" style="display: none; text-align: center; margin-top: 12px;">
+              <a onclick="showView('market')" style="font-size: 13px; font-weight: 700; color: #64748B; cursor: pointer; text-decoration: underline; display: inline-flex; align-items: center; gap: 4px;">
+                ← Cancel &amp; Return to Marketplace
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 2: Phone Verification Code -->
+          <div id="signupStepOtp" style="display: none;">
+            <div class="otp-verification-card">
+              <div class="otp-shield-icon">🛡️</div>
+              <h3 class="otp-title">Verify Phone Number</h3>
+              <div id="signupOtpNotice" class="otp-notice-box">
+                📲 A 6-digit confirmation code has been generated to verify your phone number.
+              </div>
+
+              <form onsubmit="handleVerifySignupOtp(event)">
+                <div class="form-group" style="text-align: center;">
+                  <label for="signupOtpCode" style="font-weight: 700; color: #1E293B;">Enter 6-Digit Code</label>
+                  <input type="text" id="signupOtpCode" placeholder="••••••" maxlength="6" class="otp-digit-input" required>
+                </div>
+
+                <button type="submit" class="lg-cta-btn" id="btnVerifySignup">
+                  <span>Verify &amp; Activate</span>
+                  <span class="lg-btn-arrow">→</span>
+                </button>
+
+                <div class="otp-back-wrap">
+                  <a onclick="backToSignupForm()" class="otp-back-link">
+                    ← Edit phone number or details
+                  </a>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
-
       </div>
     </div>
 
@@ -4417,22 +4448,18 @@
     }
 
     function updateSignupBackButton() {
+      const backWrap = document.getElementById('signupBackWrap');
       const btn = document.getElementById('btnSignupBack');
       const cancelWrap = document.getElementById('signupCancelIndividualWrap');
       const authToggle = document.getElementById('signupAuthToggleBox');
 
       if (currentUser) {
-        if (btn) {
-          btn.style.display = 'inline-flex';
-          btn.textContent = '← Back to Marketplace';
-        }
+        if (backWrap) backWrap.style.display = 'flex';
+        if (btn) btn.textContent = '← Back to Marketplace';
         if (cancelWrap) cancelWrap.style.display = 'block';
         if (authToggle) authToggle.style.display = 'none';
       } else {
-        if (btn) {
-          btn.style.display = 'inline-flex';
-          btn.innerHTML = '🔑 Already have an account? <strong>Sign In</strong>';
-        }
+        if (backWrap) backWrap.style.display = 'none';
         if (cancelWrap) cancelWrap.style.display = 'none';
         if (authToggle) authToggle.style.display = 'flex';
       }
@@ -4543,16 +4570,19 @@
       document.getElementById('tabBusiness').classList.toggle('active', type === 'BUSINESS');
 
       const bizGroup = document.getElementById('businessFieldsGroup');
-      const submitBtn = document.getElementById('btnSubmitSignup');
+      const fullNameInput = document.getElementById('signFullName');
+      const submitLabel = document.getElementById('btnSubmitSignupLabel');
 
       if (type === 'BUSINESS') {
-        bizGroup.style.display = 'block';
+        bizGroup.style.display = 'flex';
         document.getElementById('lblFullName').textContent = 'Vendor / Business Owner Name';
-        submitBtn.textContent = 'Create Vendor Account & Open Store';
+        if (fullNameInput) fullNameInput.placeholder = 'Vendor / Owner Full Name';
+        if (submitLabel) submitLabel.textContent = 'Create Vendor Account';
       } else {
         bizGroup.style.display = 'none';
         document.getElementById('lblFullName').textContent = 'Your Full Name';
-        submitBtn.textContent = 'Create Normal Buyer Account';
+        if (fullNameInput) fullNameInput.placeholder = 'Full Name';
+        if (submitLabel) submitLabel.textContent = 'Create Buyer Account';
       }
     }
 
